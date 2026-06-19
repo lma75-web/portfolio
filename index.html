@@ -1,0 +1,246 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&family=Roboto+Slab:wght@300;400;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--red:#C8102E;--bg:#0F1626;--bg2:#141929;--border:#1e2545;--muted:#3a4a6b;--soft:#6b7aa1;--white:#ffffff;}
+.port{background:var(--bg);color:var(--white);font-family:'Roboto Slab',serif;}
+.planche{width:100%;min-height:480px;padding:64px 56px;border-bottom:1px solid var(--border);position:relative;display:flex;flex-direction:column;justify-content:center;}
+.num{position:absolute;top:28px;right:36px;font-family:'PT Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* COVER */
+.cover{min-height:540px;align-items:center;text-align:center;display:flex;flex-direction:column;justify-content:center;padding:64px 56px;border-bottom:1px solid var(--border);}
+.cover img{width:420px;max-width:88%;display:block;margin:0 auto;}
+.cover-tag{font-family:'PT Mono',monospace;font-size:9px;letter-spacing:5px;color:var(--muted);text-transform:uppercase;margin-top:36px;}
+.cover-line{width:1px;height:48px;background:var(--red);margin:20px auto;animation:blink 1s step-end infinite;}
+.cover-title{font-family:'PT Mono',monospace;font-weight:400;font-size:11px;color:var(--soft);letter-spacing:6px;text-transform:uppercase;}
+
+.plabel{font-family:'PT Mono',monospace;font-size:9px;letter-spacing:4px;color:var(--red);text-transform:uppercase;margin-bottom:20px;}
+
+/* 01 ANATOMY */
+.anatomy-logo{display:flex;justify-content:center;margin-bottom:40px;}
+.anatomy-logo img{width:340px;max-width:85%;}
+.arow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.acell{background:var(--bg);padding:24px 28px;}
+.ac-bar{width:32px;height:3px;background:var(--red);margin-bottom:16px;}
+.ac-t{font-family:'Roboto Slab',serif;font-weight:700;font-size:13px;color:var(--white);letter-spacing:0.5px;margin-bottom:8px;}
+.ac-b{font-family:'PT Mono',monospace;font-size:9px;color:var(--soft);letter-spacing:0.5px;line-height:1.8;}
+
+/* 02 TYPO */
+.typo-split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.th{background:var(--bg);padding:40px;}
+.typo-tag{font-family:'PT Mono',monospace;font-size:9px;color:var(--red);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;}
+.spec-heavy{font-family:'Roboto Slab',serif;font-weight:900;font-size:64px;color:var(--white);text-transform:lowercase;letter-spacing:-2px;line-height:1;}
+.spec-light{font-family:'Roboto Slab',serif;font-weight:300;font-size:64px;color:var(--white);text-transform:lowercase;letter-spacing:0px;line-height:1;}
+.tmeta{margin-top:24px;border-top:1px solid var(--border);padding-top:16px;}
+.trow{display:flex;justify-content:space-between;font-family:'PT Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;padding:4px 0;}
+.trow span{color:var(--soft);}
+
+/* 03 COULEURS */
+.cfull{display:flex;gap:0;height:180px;margin-bottom:32px;}
+.cstrip{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 20px;}
+.cs-name{font-family:'Roboto Slab',serif;font-weight:700;font-size:13px;margin-bottom:4px;}
+.cs-hex{font-family:'PT Mono',monospace;font-size:9px;letter-spacing:2px;opacity:0.7;}
+.croles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.crole{border-left:3px solid var(--red);padding-left:16px;}
+.cr-t{font-family:'Roboto Slab',serif;font-weight:700;font-size:11px;color:var(--white);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
+.cr-b{font-family:'PT Mono',monospace;font-size:9px;color:var(--soft);letter-spacing:0.5px;line-height:1.8;}
+
+/* 04 RED FRAME */
+.frame-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.the-frame{border:4px solid var(--red);padding:16px 24px;display:inline-block;}
+.tf-word{font-family:'Roboto Slab',serif;font-weight:900;font-size:40px;color:var(--white);text-transform:lowercase;letter-spacing:-1px;line-height:1;}
+.rline{font-family:'Roboto Slab',serif;font-weight:700;font-size:22px;color:var(--white);text-transform:lowercase;line-height:1.6;}
+.rbar{display:inline-block;background:var(--red);height:20px;width:140px;vertical-align:middle;position:relative;top:-1px;}
+.fcopy p{font-family:'PT Mono',monospace;font-size:10px;color:var(--soft);letter-spacing:0.5px;line-height:1.9;margin-bottom:16px;max-width:280px;}
+.fclaim{font-family:'Roboto Slab',serif;font-weight:800;font-size:15px;color:var(--white);line-height:1.4;}
+
+/* 05 CURSOR */
+.cursor-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.cur-line{display:flex;align-items:center;}
+.cur-word{font-family:'Roboto Slab',serif;font-weight:300;font-size:40px;color:var(--white);text-transform:lowercase;letter-spacing:0px;line-height:1;}
+.cur-bar{width:3px;height:42px;background:var(--red);margin-left:3px;animation:blink 1s step-end infinite;flex-shrink:0;}
+.ekg{display:flex;align-items:center;gap:3px;}
+.eb{background:var(--muted);width:4px;border-radius:1px;}
+.eb:nth-child(1){height:6px;animation:ep 1.4s .0s infinite;}
+.eb:nth-child(2){height:12px;animation:ep 1.4s .07s infinite;}
+.eb:nth-child(3){height:28px;animation:ep 1.4s .12s infinite;}
+.eb:nth-child(4){height:44px;animation:ep 1.4s .17s infinite;}
+.eb:nth-child(5){height:28px;animation:ep 1.4s .22s infinite;}
+.eb:nth-child(6){height:12px;animation:ep 1.4s .27s infinite;}
+.eb:nth-child(7){height:6px;animation:ep 1.4s .45s infinite;}
+.eb:nth-child(8){height:6px;animation:ep 1.4s .55s infinite;}
+.eb:nth-child(9){height:18px;animation:ep 1.4s .60s infinite;}
+.eb:nth-child(10){height:44px;animation:ep 1.4s .65s infinite;}
+.eb:nth-child(11){height:18px;animation:ep 1.4s .70s infinite;}
+.eb:nth-child(12){height:6px;animation:ep 1.4s .75s infinite;}
+@keyframes ep{0%,100%{background:var(--muted);}50%{background:var(--red);}}
+.ccopy p{font-family:'PT Mono',monospace;font-size:10px;color:var(--soft);letter-spacing:0.5px;line-height:1.9;margin-bottom:16px;max-width:280px;}
+.cclaim{font-family:'Roboto Slab',serif;font-weight:800;font-size:15px;color:var(--white);line-height:1.4;}
+
+/* END */
+.end{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 56px;}
+.end-claim{font-family:'Roboto Slab',serif;font-weight:800;font-size:32px;color:var(--white);line-height:1.25;letter-spacing:-0.5px;max-width:600px;text-transform:lowercase;}
+.end-cursor{width:3px;height:36px;background:var(--red);animation:blink 1s step-end infinite;margin:32px auto;}
+.end-sig{font-family:'PT Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:4px;text-transform:uppercase;}
+</style>
+
+<div class="port">
+
+<!-- COVER -->
+<div class="planche cover">
+  <img src="https://forbiddenstories.org/wp-content/uploads/2024/01/logo.png" alt="Forbidden Stories">
+  <div class="cover-tag">Identity Design</div>
+  <div class="cover-line"></div>
+  <div class="cover-title">Brand Identity System</div>
+</div>
+
+<!-- 01 ANATOMY -->
+<div class="planche">
+  <div class="num">01 / 05</div>
+  <div class="plabel">Le Logo</div>
+  <div class="anatomy-logo">
+    <img src="https://forbiddenstories.org/wp-content/uploads/2024/01/logo.png" alt="Forbidden Stories Logo">
+  </div>
+  <div class="arow">
+    <div class="acell">
+      <div class="ac-bar"></div>
+      <div class="ac-t">The Frame</div>
+      <div class="ac-b">"forbidden" est enfermé<br>dans un cadre rouge.<br>Ce que le pouvoir censure.<br>Ce que le réseau libère.</div>
+    </div>
+    <div class="acell">
+      <div class="ac-bar"></div>
+      <div class="ac-t">The Contrast</div>
+      <div class="ac-b">Quadon ExtraBold vs<br>Quadon Medium.<br>L'enfermé contre<br>le signal libre.</div>
+    </div>
+    <div class="acell">
+      <div class="ac-bar"></div>
+      <div class="ac-t">The Cursor</div>
+      <div class="ac-b">La barre verticale rouge<br>après "stories".<br>L'histoire en train<br>de s'écrire. En temps réel.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 TYPO -->
+<div class="planche">
+  <div class="num">02 / 05</div>
+  <div class="plabel">Typographie · Quadon</div>
+  <div class="typo-split">
+    <div class="th">
+      <div class="typo-tag">// forbidden · ExtraBold</div>
+      <div class="spec-heavy">forbidden</div>
+      <div class="tmeta">
+        <div class="trow">Police <span>Quadon ExtraBold</span></div>
+        <div class="trow">Classification <span>Slab-Serif géométrique</span></div>
+        <div class="trow">Graisse <span>900 · Tracking −2px</span></div>
+        <div class="trow">Rôle <span>Poids · Autorité · Enfermé</span></div>
+      </div>
+    </div>
+    <div class="th" style="border-left:1px solid var(--border);">
+      <div class="typo-tag">// stories · Medium</div>
+      <div class="spec-light">stories</div>
+      <div class="tmeta">
+        <div class="trow">Police <span>Quadon Medium</span></div>
+        <div class="trow">Classification <span>Slab-Serif géométrique</span></div>
+        <div class="trow">Graisse <span>300–400 · Tracking 0</span></div>
+        <div class="trow">Rôle <span>Signal · Légèreté · Libre</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 COULEURS -->
+<div class="planche">
+  <div class="num">03 / 05</div>
+  <div class="plabel">Palette</div>
+  <div class="cfull">
+    <div class="cstrip" style="background:#C8102E;flex:1.2;">
+      <div class="cs-name" style="color:#fff;">Alarm Red</div>
+      <div class="cs-hex" style="color:#fff;">#C8102E</div>
+    </div>
+    <div class="cstrip" style="background:#0F1626;">
+      <div class="cs-name" style="color:#fff;">Night</div>
+      <div class="cs-hex" style="color:#fff;">#0F1626</div>
+    </div>
+    <div class="cstrip" style="background:#ffffff;flex:0.8;">
+      <div class="cs-name" style="color:#0F1626;">White</div>
+      <div class="cs-hex" style="color:#0F1626;">#FFFFFF</div>
+    </div>
+  </div>
+  <div class="croles">
+    <div class="crole">
+      <div class="cr-t">Alarm Red</div>
+      <div class="cr-b">Cadre · Curseur · Signal<br>La couleur du danger.<br>De l'alerte. De la vie.</div>
+    </div>
+    <div class="crole">
+      <div class="cr-t">Night</div>
+      <div class="cr-b">Fond · Ombre · Opacité<br>Le silence avant<br>la révélation.</div>
+    </div>
+    <div class="crole">
+      <div class="cr-t">White</div>
+      <div class="cr-b">Typographie · Vérité<br>Ce qui résiste<br>à l'obscurité.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 RED FRAME -->
+<div class="planche">
+  <div class="num">04 / 05</div>
+  <div class="plabel">L'Interdit · The Red Frame</div>
+  <div class="frame-grid">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div><div class="the-frame"><div class="tf-word">forbidden</div></div></div>
+      <div>
+        <div class="rline">the truth about</div>
+        <div class="rline"><span class="rbar"></span></div>
+        <div class="rline">will never die</div>
+      </div>
+    </div>
+    <div class="fcopy">
+      <p>Le cadre rouge est la matérialisation graphique de la censure. Ce que le pouvoir veut taire. Ce que Forbidden Stories rend visible.</p>
+      <p>La barre pleine est la redaction — outil de l'oppresseur retourné en signature visuelle.</p>
+      <div class="fclaim">Deux formes.<br>Un seul message :<br>on ne peut pas tout effacer.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 CURSOR -->
+<div class="planche">
+  <div class="num">05 / 05</div>
+  <div class="plabel">The Signal · Curseur Éternel</div>
+  <div class="cursor-grid">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div class="cur-line">
+        <div class="cur-word">stories</div>
+        <div class="cur-bar"></div>
+      </div>
+      <div>
+        <div style="font-family:'PT Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;">Network · Live</div>
+        <div class="ekg">
+          <div class="eb"></div><div class="eb"></div><div class="eb"></div>
+          <div class="eb"></div><div class="eb"></div><div class="eb"></div>
+          <div class="eb"></div><div class="eb"></div><div class="eb"></div>
+          <div class="eb"></div><div class="eb"></div><div class="eb"></div>
+        </div>
+      </div>
+    </div>
+    <div class="ccopy">
+      <p>Le curseur rouge est le cœur de l'organisation. L'histoire en train de s'écrire, en temps réel, quoi qu'il arrive.</p>
+      <p>Il refuse le point final. Tant que ce signal clignote, le réseau est actif et la vérité continue de progresser dans l'ombre.</p>
+      <div class="cclaim">you can kill the journalist.<br>you'll never kill the message.</div>
+    </div>
+  </div>
+</div>
+
+<!-- END CLAIM -->
+<div class="end">
+  <div class="end-claim">
+    you can kill the journalist,<br>
+    but you'll never kill<br>
+    the message
+  </div>
+  <div class="end-cursor"></div>
+  <div class="end-sig">Forbidden Stories · Identity Design</div>
+</div>
+
+</div>
